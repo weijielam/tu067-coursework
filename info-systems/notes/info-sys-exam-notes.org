@@ -1,0 +1,22 @@
+* Topics
+** SQL
+*** Schema Definition
+*** Data Manipulation
+*** SQL Querires
+*** Functions
+*** Joins
+*** Subqueries
+*** Procedures
+*** Functions
+*** Triggers
+** Database Design and Development
+*** ERD
+*** Primary Keys
+*** Foreign Keys
+*** Mapping ERD to relational schema
+*** Data Normalisation
+*** Relational Integrity
+*** Keys
+*** Indexes
+*** Database Transactions
+*** ACID

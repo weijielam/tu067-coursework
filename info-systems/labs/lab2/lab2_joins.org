@@ -1,0 +1,136 @@
+#+LaTeX_CLASS: article
+#+LaTeX_CLASS_OPTIONS: [a4]
+#+OPTIONS: toc:nil
+#+LANGUAGE: en
+#+LATEX_HEADER: \usepackage{upquote}
+
+* Lab 2
+1. What book ~title_ids~ have been ordered by which stores
+   #+begin_src sql
+     SELECT sd.title_id, s.stor_name
+            FROM stores s
+            JOIN salesdetail sd
+            ON s.stor_id = sd.stor_id;
+   #+end_src
+
+2. What is the name of the author who wrote the book with the title id MC2222?
+   #+begin_src sql
+     SELECT a.AU_FNAME, a.AU_LNAME
+            FROM titleauthor ta
+            JOIN authors a
+            ON ta.au_id = a.au_id
+            WHERE ta.title_id = 'MC2222';
+   #+end_src
+
+3. What discounts have been given to 'Eric the Read Books' store?
+   #+begin_src sql
+     SELECT d.*
+            FROM discounts d
+            JOIN stores s
+            ON d.stor_id = s.stor_id
+            WHERE s.stor_name = 'Eric the Read Books';
+   #+end_src
+
+4. Which authors live in the same city as a publisher
+   #+begin_src sql
+     SELECT
+       a.au_fname, a.au_lname, a.city AS author_city,
+       p.pub_name, p.city AS publisher_city
+            FROM authors a
+            JOIN publishers p
+            ON a.city = p.city;
+   #+end_src
+
+5. Which authors live int he same city (Which cities have more than one author living there (self join)
+   #+begin_src sql
+     -- using Oracle DB syntax
+       SELECT
+       (a1.au_fname || ' ' || a1.au_lname) AS a1_fullname,
+       (a2.au_fname || ' ' || a2.au_lname) AS a2_fullname,
+       a1.city
+         FROM authors a1, authors a2
+         WHERE a1.city = a2.city
+         AND a1.au_id != a2.au_id
+         ORDER BY a1.city;
+
+     -- alt solution
+        SELECT
+        a1.au_fname AS a1_au_fname, a1.au_lname AS a1_au_lname,
+        a2.au_fname AS a2_au_fname, a2.au_lname AS a2_au_lname,
+        a1.city
+        FROM authors a1, authors a2
+        WHERE a1.city = a2.city
+        AND a1.au_id != a2.au_id
+        ORDER BY a1.city;
+   #+end_src
+
+6. Which authors get advances? List the authors with the higher advances first
+   #+begin_src sql
+SELECT a.au_fname, a.au_lname, t.title_id, t.advance
+FROM authors a
+JOIN titleauthor ta ON a.au_id = ta.au_id
+JOIN titles t ON ta.title_id = t.title_id
+WHERE t.advance IS NOT NULL AND t.advance != '0'
+ORDER BY t.advance DESC;
+   #+end_src
+
+7. Show the stores and the discount they receive. List all the stores in alphabetical order even if they do not get a discount
+   #+begin_src sql
+SELECT s.stor_name, sd.title_id, sd.discount
+FROM stores s
+LEFT OUTER JOIN salesdetail sd ON s.stor_id = sd.stor_id
+ORDER BY s.stor_name;
+#+end_src
+
+8. Which stores have ordered less than 70 of one book?
+   #+begin_src sql
+     -- names of the stores
+     SELECT DISTINCT(s.stor_name)
+     FROM stores s
+     JOIN salesdetail sd
+     ON s.stor_id = sd.stor_id
+     WHERE sd.qty < 70;
+
+     -- return names of stores + books that fulfil this criteria
+     SELECT s.stor_name, sd.title_id, sd.qty, t.title
+     FROM stores s
+     JOIN salesdetail sd
+     ON s.stor_id = sd.stor_id
+     JOIN titles t
+     ON sd.title_id = t.title_id
+     WHERE sd.qty < 70;
+  #+end_src
+
+9. Which books were published on the same day? (Self join)
+   #+begin_src sql
+SELECT
+t1.title AS t1_title, t1.pubdate AS t1_pubdate,
+t2.title AS t2_title, t2.pubdate AS t2_pubdate
+FROM titles t1, titles t2
+WHERE t1.pubdate = t2.pubdate
+AND t1.title_id != t2.title_id
+ORDER BY t1.title_id;
+   #+end_src
+
+10. List the books that have more than one author
+    #+begin_src sql
+SELECT ta.title_id, t.title, COUNT(ta.au_id) AS author_count
+FROM titleauthor ta
+JOIN titles t ON ta.title_id = t.title_id
+GROUP BY ta.title_id, t.title
+HAVING COUNT(ta.au_id) > 1;
+    #+end_src
+
+11. List all the authors and, if there is a publisher in the city they live, list the ~pub_name~ (FULL join)
+    #+begin_src sql
+      -- list all authors, if they have a publisher in the city
+      -- list the pub_name (value will be NULL if there is no publisher)
+          SELECT a.au_fname, a.au_lname, a.city AS a_city, p.pub_name, p.city AS p_city
+          FROM authors a
+          FULL OUTER JOIN publishers p
+          ON a.city = p.city
+          ORDER BY p.pub_name ASC, a.au_lname ASC, a.au_fname ASC;
+    #+end_src
+
+
+

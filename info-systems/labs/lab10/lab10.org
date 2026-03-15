@@ -1,0 +1,227 @@
+#+LaTeX_CLASS: article
+#+LaTeX_CLASS_OPTIONS: [a4]
+#+OPTIONS: toc:nil
+#+LATEX_HEADER: \usepackage{upquote}
+
+* Question 1
+Using the sample given below, represent the data in each of the following forms three forms, describing each stage of the process
+
+- First Normal Form
+- Second Normal Form
+- Third Normal Form
+
+** Task 1
+*** Unnormalized Form (UNF)
+Un-normalised Data:
+
+| Ord# | Date   | Cust# | Name   | Address  | Prod# | Desc  |  Price | Qty |
+|------+--------+-------+--------+----------+-------+-------+--------+-----|
+| 3456 | 3/3/00 |    66 | Murphy | Tallaght | A47   | Table |  75.00 |   3 |
+|      |        |       |        |          | F22   | Chair |  37.00 |   6 |
+|      |        |       |        |          | G32   | Rug   |  45.00 |   1 |
+| 3662 | 4/5/00 |    77 | Hogan  | Bray     | R81   | Bed   | 157.00 |   2 |
+|      |        |       |        |          | G32   | Rug   |  45.00 |   1 |
+| 3999 | 6/7/00 |    45 | Casey  | Dalkey   | B13   | Desk  | 168.00 |   2 |
+
+Completed Table:
+
+| Ord# | Date   | Cust# | Name   | Address  | Prod# | Desc  |  Price | Qty |
+|------+--------+-------+--------+----------+-------+-------+--------+-----|
+| 3456 | 3/3/00 |    66 | Murphy | Tallaght | A47   | Table |  75.00 |   3 |
+| 3456 | 3/3/00 |    66 | Murphy | Tallaght | F22   | Chair |  37.00 |   6 |
+| 3456 | 3/3/00 |    66 | Murphy | Tallaght | G32   | Rug   |  45.00 |   1 |
+| 3662 | 4/5/00 |    77 | Hogan  | Bray     | R81   | Bed   | 157.00 |   2 |
+| 3662 | 4/5/00 |    77 | Hogan  | Bray     | G32   | Rug   |  45.00 |   1 |
+| 3999 | 6/7/00 |    45 | Casey  | Dalkey   | B13   | Desk  | 168.00 |   2 |
+
+*** First Normal Form (1NF)
+
+Un-normalised data -> 1NF
+
+- In order to transform un-normalised data into 1NF, remove repeating groups
+- Repeating groups refers to any multi-valued attributes, such as Prod#, Desc, Price which occurs multiple times per Ord, which is a multi-valued dependency
+- Remove the repeating groups from the original table and form them into a new table called Order-Product table. The new table, Order-Product will have a composite PK made up of the key value of the original table Order (Ord#) together with Product (Prod#)
+
+1NF - First Normal Form
+
+Remove repeating groups
+
+Order Table:
+
+
+| Ord# | Date   | Cust# | Name   | Address  |
+|------+--------+-------+--------+----------|
+| 3456 | 3/3/00 |    66 | Murphy | Tallaght |
+| 3662 | 4/5/00 |    77 | Hogan  | Bray     |
+| 3999 | 6/7/00 |    45 | Casey  | Dalkey   |
+
+
+Order-Product Table:
+
+| Ord# | Prod# | Desc  |  Price | Qty |
+|------+-------+-------+--------+-----|
+| 3456 | A47   | Table |  75.00 |   3 |
+| 3456 | F22   | Chair |  37.00 |   6 |
+| 3456 | G32   | Rug   |  45.00 |   1 |
+| 3662 | R81   | Bed   | 157.00 |   2 |
+| 3662 | G32   | Rug   |  45.00 |   1 |
+| 3999 | B13   | Desk  | 168.00 |   2 |
+
+
+
+
+*** Second Normal Form (2NF)
+
+1NF -> 2NF
+
+Remove partial dependencies
+
+- In order to transform data from 1NF to 2NF, look at any table with a composite Primary Key i.e. a key with more than one field and check whether all non-key attributes are dependent on the whole primary key rather than on part of it.
+- In the case in question, we have to consider the Order Table and the Order-Product Table.
+
+  We create a new table for Customer with Cust# as the primary key and the foreign key for the Order table
+
+  For the Order-Product table, we create a new table for the Product, with Prod# as the primary key and the foreign key for the Product table. We also use Ord# to link to the Order Table
+
+Order Table:
+
+|  Ord# | Date   | Cust# |
+|------+--------+------|
+| 3456 | 3/3/00 |   66 |
+| 3662 | 4/5/00 |   77 |
+| 3999 | 6/7/00 |   45 |
+
+
+Customer Table:
+
+| Cust# | Name   | Address  |
+|-------+--------+----------|
+|    66 | Murphy | Tallaght |
+|    77 | Hogan  | Bray     |
+|    45 | Casey  | Dalkey   |
+
+Product Table:
+
+| Prod# | Desc  |  Price |
+|------+-------+--------|
+| A47  | Table |  75.00 |
+| F22  | Chair |  37.00 |
+| G32  | Rug   |  45.00 |
+| R81  | Bed   | 157.00 |
+| B13  | Desk  | 168.00 |
+
+Order-Product Table:
+
+|  Ord# | Prod# | Qty |
+|------+------+-----|
+| 3456 | A47  |   3 |
+| 3456 | F22  |   6 |
+| 3456 | G32  |   1 |
+| 3662 | R81  |   2 |
+| 3662 | G32  |   1 |
+| 3999 | B13  |   2 |
+
+*** Third Normal Form (3NF)
+
+2NF -> 3NF
+
+- Must be in 2NF
+- Transitive dependencies removed
+- In order to transform data from 2NF to 3NF, we look at the non-key elements within the tables to ensure that no attributes are dependent on other non-key attributes
+
+
+All tables fulfil this requirement
+
+
+** Task 2
+
+*** Unnormalized Form (UNF)
+Un-normalised Data:
+
+| PartNo | Description | VendorName    | Address   | UnitCost |
+|--------+-------------+---------------+-----------+----------|
+|   1234 | Logic Chip  | Fast Chips    | Cupertino |    10.00 |
+|   1234 | Logic Chip  | Smart Chips   | Phoenix   |     8.00 |
+|   5678 | Memory Chip | Fast Chips    | Cupertino |     3.00 |
+|   5678 | Memory Chip | Quality Chips | Austin    |     2.00 |
+|   5678 | Memory Chip | Smart Chips   | Phoenix   |     5.00 |
+
+
+Completed Table: Table is already complete, so left unaltered.
+
+*** First Normal Form (1NF)
+
+Table already in 1NF
+
+*** Second Normal Form (2NF)
+
+Part Table:
+
+| PartNo | Description |
+|--------+-------------|
+|   1234 | Logic Chip  |
+|   5678 | Memory Chip |
+
+Vendor Table:
+
+| VendorName    | Address   |
+|---------------+-----------|
+| Fast Chips    | Cupertino |
+| Smart Chips   | Phoenix   |
+| Quality Chips | Austin    |
+
+Vendor Part Table:
+
+| PartNo | VendorName    |  Cost |
+|--------+---------------+-------|
+|   1234 | Fast Chips    | 10.00 |
+|   1234 | Smart Chips   |  8.00 |
+|   5678 | Fast Chips    |  3.00 |
+|   5678 | Quality Chips |  2.00 |
+|   5678 | Smart Chips   |  5.00 |
+
+
+*** Third Normal Form (3NF)
+
+2NF -> 3NF
+
+- Must be in 2NF
+- Transitive dependencies removed
+- In order to transform data from 2NF to 3NF, we look at the non-key elements within the tables to ensure that no attributes are dependent on other non-key attributes
+
+Split Vendor into a separate Address table, Address is non-key element.
+
+Part Table:
+
+| PartNo | Description |
+|--------+-------------|
+|   1234 | Logic Chip  |
+|   5678 | Memory Chip |
+
+Vendor Table:
+
+| VendorName    |
+|---------------|
+| Fast Chips    |
+| Smart Chips   |
+| Quality Chips |
+
+Address Table:
+
+| VendorName    | Address   |
+|---------------+-----------|
+| Fast Chips    | Cupertino |
+| Smart Chips   | Phoenix   |
+| Quality Chips | Austin    |
+
+Vendor Part Table:
+
+| PartNo | VendorName    |  Cost |
+|--------+---------------+-------|
+|   1234 | Fast Chips    | 10.00 |
+|   1234 | Smart Chips   |  8.00 |
+|   5678 | Fast Chips    |  3.00 |
+|   5678 | Quality Chips |  2.00 |
+|   5678 | Smart Chips   |  5.00 |
+
+

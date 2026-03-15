@@ -1,0 +1,39 @@
+#container{
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+header{
+    border: blue solid;
+    margin-bottom: 1.5em;
+}
+
+nav{border-top: grey solid;
+    border-bottom: grey solid;
+    padding-top: 1.5em;
+    padding-bottom: 1.5em;
+
+}
+
+nav {
+    background-color: orange;
+}
+
+nav a {
+    text-decoration: none;
+    padding-right: 1.5em;
+}
+
+nav a:link{
+    color: green;
+}
+
+nav a:hover{
+    color: purple;
+}
+
+nav a:visited{
+    color: pink;
+}
+

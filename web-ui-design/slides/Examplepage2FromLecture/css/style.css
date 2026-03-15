@@ -1,0 +1,15 @@
+nav { 
+	padding: 0.3em; 
+	background-color: pink;
+	color:#000066; 
+	font-family: Verdana, Arial, sans-serif; 
+	text-align: center; 
+	list-style-image: none; 
+	} 
+	nav li {
+		display: inline; 
+	}
+	nav li a{
+	 text-decoration: none;
+	}
+	

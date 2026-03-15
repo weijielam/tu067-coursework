@@ -1,0 +1,102 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #011c3c;
+  margin-left: auto;
+  margin-right: auto;
+  width: 70%;
+}
+
+.book-author {
+  padding-bottom: 1em;
+}
+
+.book-cover-column {
+  float: left;
+  width: 15%;
+}
+
+.book-list-entry-info {
+  float: left;
+  width: 85%;
+}
+
+.book-entry:after {
+  clear: both;
+  content: "";
+  display: table;
+}
+
+.book-title {
+  font-style: italic;
+}
+
+footer {
+  font-weight: bold;
+  background-color: #fe3300;
+  padding: 0.5em;
+  text-align: center;
+  color: white;
+}
+
+h1 {
+  color: #011c3c;
+  font-weight: bold;
+  padding-top: 1em;
+  padding-bottom: 1em;
+}
+
+h2 {
+  color: #ff6602;
+  font-size: large;
+  padding-bottom: 1em;
+}
+
+header img {
+  width: 100%;
+}
+
+main {
+  background-color: beige;
+}
+
+nav {
+  background-color: #ff6602;
+}
+
+nav ul{
+  list-style-type: none;
+  padding-left: 0.5em;
+  padding-right: 0.5em;
+  padding-top: 0.5em;
+  padding-bottom: 0.5em;
+}
+
+nav li {
+  display: inline;
+  font-weight: bold;
+  padding-right: 1em;
+}
+
+nav a:link{
+  color: beige;
+}
+
+nav a:hover{
+  color: #9734c9;
+}
+
+nav a:visited{
+  color: #572073;
+}
+
+#new-publications {
+  width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+}
+

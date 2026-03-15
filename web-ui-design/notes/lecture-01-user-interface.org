@@ -1,0 +1,61 @@
+* User Interface
+** UX - User Experience
+Defined as any any interaction a user has with a service or product.
+
+Examples include: online banking, videogames, Amazon shopping, etc.
+
+Try think of good UX examples vs bad ones.
+
+The Apple Magic Mouse 2 is an example of bad UX - the charging port for the mouse is on the bottom meaning that it could not be used at the same time while it is being charged. Terrible!
+
+** UI - User Interface
+A User Interface is an interface that allows a user to interact with a system. In Computer Systems this is usually done through a GUI. Note that UIs are not limited to graphical representation (think of airplane cockpit controls)
+
+** HCI - Human Computer Interaction
+Human Computer Interaction is the wider field of study for UI/UX, this considers the entire user experience.
+
+Users interface vary across applications and devices.
+
+** GUI - Graphical User Interface
+Defined as a graphical representation of an interactive system.
+
+** What should a UI do? - Jakob Nielsen "Designing Web Usability"
+Two approaches to design
+1. Expressing yourself (artistic)
+2. Solving a problem (engineering)
+
+A question to ask is if it's more important for a website to look appealing, or is functionality (i.e. how easy the user finds it to use) a larger priority.
+
+So what should a UI do?
+- UI should make it easy for a user to accomplish tasks they want to do with the system
+- It should not impede them on completing the task in mind
+- The UI should be consistent - i.e. application menu bar shows a consistent set of functions that the user can carry out
+- The UI should provide clues as to how it works - icons, text, pictures, etc.
+
+** Principles of Usability (Donald Norman)
+*** Visibility
+Functions should be easy to find.
+
+"A flat plate mounted on a door affords pushing. Knobs afford turning, pushing and puling ..."
+*** Mapping
+Interface should be related to what the user already knows (save icon/play button/etc).
+
+Note, this may differ with user demographics (floppy disks are not known by younger generations, context can be lost over time)
+
+*** Consistency
+A function works the same way every time.
+
+Take an example of two faucets, should they be rotated in the same direction in order to change the flow of water?
+
+*** Affordance
+Affordances determine what actions are possible.
+
+Sidenote: Signifiers communicate where these actions should take place (signage/lanels)
+
+*** Constraint
+Limits imposed on a system by internal/external factors
+
+*** Feedback
+Did it work? i.e.
+** What screen users want
+** Interface Design Goals

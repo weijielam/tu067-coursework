@@ -1,0 +1,133 @@
+#+LaTeX_CLASS: article
+#+LaTeX_CLASS_OPTIONS: [a4]
+#+OPTIONS: toc:nil
+#+LATEX_HEADER: \usepackage{upquote}
+
+
+* Indexes Problem 2
+** What is Blocking Factor (bfr) for the Employee record?
+- =EMP_id= = 10 bytes
+- =EMP_name= = 30 bytes
+- =EMP_address= = 30 bytes
+
+\begin{equation}
+record\ size = 10 + 30 + 30 = 70\ bytes
+\end{equation}
+
+\begin{equation}
+bfr= \left[ \frac{1024}{70} \right] = 14.62
+\end{equation}
+
+14 records per block
+** How many blocks are needed to store this table?
+\begin{equation}
+number\ of\ blocks = \left[ \frac{5000000}{14} \right] = 357147.85
+\end{equation}
+
+357148 blocks (rounded up)
+
+** How many block accesses are required to access this table if there is no index on it and it is sorted?
+*** Linear Search
+\begin{equation}
+\frac{N}{2} = \frac{357148}{2} = 178754
+\end{equation}
+
+*** Binary Search
+\begin{equation}
+\left[ log_2(357148) \right] = 18.44
+\end{equation}
+
+19 (rounded up)
+
+** What is the blocking factor (bfr for the PK index record (use PK value and pointer value for calculation)?
+- =EMP_id= = 10 bytes
+- pointer = 10 bytes
+
+\begin{equation}
+10 + 10 = 20\ bytes
+\end{equation}
+
+\begin{equation}
+\frac{1024}{20} = 51.2
+\end{equation}
+
+bfr = 51 (rounded down)
+
+** How many blocks are needed to store this PK index?
+\begin{equation}
+357148 / 41 = 7002.901
+\end{equation}
+
+(rounded up) 7003 blocks
+
+** How many block accesses are required to access this table if there is no index on it and it is sorted?
+
+*** Linear Search
+For linear search on the PK index, we would need to scan all the blocks. Thus, the number of block accesses required for linear search is:
+
+\begin{equation}
+Block\ access\ for\ linear\ search = 7003 / 2 = 3501.5\ blocks
+
+Rounded up = 3502 blocks
+\end{equation}
+
+Thus, for linear search on the PK index, you would need 3502 block accesses. After finding the index record, we need 1 additional block access to retrieve the actual data. Therefore, the total block accesses for linear search on the PK index (including data retrieval) is
+
+\begin{equation}
+3502 + 1 = 3503\ block\ accesses
+\end{equation}
+
+*** Binary Search
+For binary search on the PK index, the number of block accesses required to find a record in the sorted index is:
+
+\begin{equation}
+\left[ log_2(7003) \right] = 18.44
+
+19 (rounded up)
+
+Block\ access\ for\ binary\ search = 7003 / 2 = 12.773\ blocks
+
+Rounded up = 13 blocks
+
+\end{equation}
+
+Thus, for binary search on the PK index, you would need 13 block accesses. After finding the index record, we need 1 additional block access to retrieve the actual data. Therefore, the total block accesses for binary search on the PK index (including data retrieval) is
+
+\begin{equation}
+13 + 1 = 14\ block\ accesses
+\end{equation}
+
+** If you were to create a multilevel index for the original data table then:
+
+*** How many index levels would be required? (show workings)
+We need to determine how many levels of index we need to access the data. Starting with the PK index having 7003 blocks, and each block storing 51 index records:
+- Level 1: We have 7003 blocks
+- Level 2: We need to index the 7003 blocks from the previous level. Each block can store 51 index records for the second level is:
+  \begin{equation}
+  Level\ 2\ blocks = \left[ \frac{7003}{51} \right] = 137.31\ blocks
+  \end{equation}
+
+  138 blocks (rounded up)
+
+- Level 3: Now, we need to index the 138 blocks from Level 2. Since each block can store 51 index records, the number of blocks required for Level 3 is:
+  \begin{equation}
+  Level\ 3\ blocks = \left[ \frac{138}{51} \right] = 2.7058\ blocks
+  \end{equation}
+
+  3 blocks (rounded up)
+
+- Level 4:
+  \begin{equation}
+  Level\ 4\ blocks = \left[ \frac{3}{51} \right] = 0.05882\ blocks
+  \end{equation}
+
+  1 block (rounded up)
+
+So the total number of index levels required is 4
+
+*** How many block accesses would be needed to get the data?
+Since we have 4 levels in the multilevel index and after retrieving the key from the index, we still need to access the data block itself, we will need to add 1 block access for retrieving the actual data record. Thus, the total block accesses required to get the data is:
+
+\begin{equation}
+Total\ block\ accesses = 4 (index\ levels) + 1 (data\ retrieval) = 5\ block\ accesses
+\end{equation}

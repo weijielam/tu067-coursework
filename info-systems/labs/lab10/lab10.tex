@@ -1,0 +1,334 @@
+% Created 2025-04-15 Tue 23:04
+% Intended LaTeX compiler: pdflatex
+\documentclass[a4]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usepackage{upquote}
+\author{Wei Jie Lam}
+\date{\today}
+\title{}
+\hypersetup{
+ pdfauthor={Wei Jie Lam},
+ pdftitle={},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={Emacs 29.4 (Org mode 9.6.15)}, 
+ pdflang={English}}
+\begin{document}
+
+
+\section{Question 1}
+\label{sec:orga4352ab}
+Using the sample given below, represent the data in each of the following forms three forms, describing each stage of the process
+
+\begin{itemize}
+\item First Normal Form
+\item Second Normal Form
+\item Third Normal Form
+\end{itemize}
+
+\subsection{Task 1}
+\label{sec:orgb224f02}
+\subsubsection{Unnormalized Form (UNF)}
+\label{sec:orgbf1a240}
+Un-normalised Data:
+
+\begin{center}
+\begin{tabular}{rlrllllrr}
+Ord\# & Date & Cust\# & Name & Address & Prod\# & Desc & Price & Qty\\[0pt]
+\hline
+3456 & 3/3/00 & 66 & Murphy & Tallaght & A47 & Table & 75.00 & 3\\[0pt]
+ &  &  &  &  & F22 & Chair & 37.00 & 6\\[0pt]
+ &  &  &  &  & G32 & Rug & 45.00 & 1\\[0pt]
+3662 & 4/5/00 & 77 & Hogan & Bray & R81 & Bed & 157.00 & 2\\[0pt]
+ &  &  &  &  & G32 & Rug & 45.00 & 1\\[0pt]
+3999 & 6/7/00 & 45 & Casey & Dalkey & B13 & Desk & 168.00 & 2\\[0pt]
+\end{tabular}
+\end{center}
+
+Completed Table:
+
+\begin{center}
+\begin{tabular}{rlrllllrr}
+Ord\# & Date & Cust\# & Name & Address & Prod\# & Desc & Price & Qty\\[0pt]
+\hline
+3456 & 3/3/00 & 66 & Murphy & Tallaght & A47 & Table & 75.00 & 3\\[0pt]
+3456 & 3/3/00 & 66 & Murphy & Tallaght & F22 & Chair & 37.00 & 6\\[0pt]
+3456 & 3/3/00 & 66 & Murphy & Tallaght & G32 & Rug & 45.00 & 1\\[0pt]
+3662 & 4/5/00 & 77 & Hogan & Bray & R81 & Bed & 157.00 & 2\\[0pt]
+3662 & 4/5/00 & 77 & Hogan & Bray & G32 & Rug & 45.00 & 1\\[0pt]
+3999 & 6/7/00 & 45 & Casey & Dalkey & B13 & Desk & 168.00 & 2\\[0pt]
+\end{tabular}
+\end{center}
+
+\subsubsection{First Normal Form (1NF)}
+\label{sec:orga6f10f6}
+
+Un-normalised data -> 1NF
+
+\begin{itemize}
+\item In order to transform un-normalised data into 1NF, remove repeating groups
+\item Repeating groups refers to any multi-valued attributes, such as Prod\#, Desc, Price which occurs multiple times per Ord, which is a multi-valued dependency
+\item Remove the repeating groups from the original table and form them into a new table called Order-Product table. The new table, Order-Product will have a composite PK made up of the key value of the original table Order (Ord\#) together with Product (Prod\#)
+\end{itemize}
+
+1NF - First Normal Form
+
+Remove repeating groups
+
+Order Table:
+
+
+\begin{center}
+\begin{tabular}{rlrll}
+Ord\# & Date & Cust\# & Name & Address\\[0pt]
+\hline
+3456 & 3/3/00 & 66 & Murphy & Tallaght\\[0pt]
+3662 & 4/5/00 & 77 & Hogan & Bray\\[0pt]
+3999 & 6/7/00 & 45 & Casey & Dalkey\\[0pt]
+\end{tabular}
+\end{center}
+
+
+Order-Product Table:
+
+\begin{center}
+\begin{tabular}{rllrr}
+Ord\# & Prod\# & Desc & Price & Qty\\[0pt]
+\hline
+3456 & A47 & Table & 75.00 & 3\\[0pt]
+3456 & F22 & Chair & 37.00 & 6\\[0pt]
+3456 & G32 & Rug & 45.00 & 1\\[0pt]
+3662 & R81 & Bed & 157.00 & 2\\[0pt]
+3662 & G32 & Rug & 45.00 & 1\\[0pt]
+3999 & B13 & Desk & 168.00 & 2\\[0pt]
+\end{tabular}
+\end{center}
+
+
+
+
+\subsubsection{Second Normal Form (2NF)}
+\label{sec:orgb15b414}
+
+1NF -> 2NF
+
+Remove partial dependencies
+
+\begin{itemize}
+\item In order to transform data from 1NF to 2NF, look at any table with a composite Primary Key i.e. a key with more than one field and check whether all non-key attributes are dependent on the whole primary key rather than on part of it.
+\item In the case in question, we have to consider the Order Table and the Order-Product Table.
+
+We create a new table for Customer with Cust\# as the primary key and the foreign key for the Order table
+
+For the Order-Product table, we create a new table for the Product, with Prod\# as the primary key and the foreign key for the Product table. We also use Ord\# to link to the Order Table
+\end{itemize}
+
+Order Table:
+
+\begin{center}
+\begin{tabular}{rlr}
+Ord\# & Date & Cust\#\\[0pt]
+\hline
+3456 & 3/3/00 & 66\\[0pt]
+3662 & 4/5/00 & 77\\[0pt]
+3999 & 6/7/00 & 45\\[0pt]
+\end{tabular}
+\end{center}
+
+
+Customer Table:
+
+\begin{center}
+\begin{tabular}{rll}
+Cust\# & Name & Address\\[0pt]
+\hline
+66 & Murphy & Tallaght\\[0pt]
+77 & Hogan & Bray\\[0pt]
+45 & Casey & Dalkey\\[0pt]
+\end{tabular}
+\end{center}
+
+Product Table:
+
+\begin{center}
+\begin{tabular}{llr}
+Prod\# & Desc & Price\\[0pt]
+\hline
+A47 & Table & 75.00\\[0pt]
+F22 & Chair & 37.00\\[0pt]
+G32 & Rug & 45.00\\[0pt]
+R81 & Bed & 157.00\\[0pt]
+B13 & Desk & 168.00\\[0pt]
+\end{tabular}
+\end{center}
+
+Order-Product Table:
+
+\begin{center}
+\begin{tabular}{rlr}
+Ord\# & Prod\# & Qty\\[0pt]
+\hline
+3456 & A47 & 3\\[0pt]
+3456 & F22 & 6\\[0pt]
+3456 & G32 & 1\\[0pt]
+3662 & R81 & 2\\[0pt]
+3662 & G32 & 1\\[0pt]
+3999 & B13 & 2\\[0pt]
+\end{tabular}
+\end{center}
+
+\subsubsection{Third Normal Form (3NF)}
+\label{sec:org3782062}
+
+2NF -> 3NF
+
+\begin{itemize}
+\item Must be in 2NF
+\item Transitive dependencies removed
+\item In order to transform data from 2NF to 3NF, we look at the non-key elements within the tables to ensure that no attributes are dependent on other non-key attributes
+\end{itemize}
+
+
+All tables fulfil this requirement
+
+
+\subsection{Task 2}
+\label{sec:org04935e9}
+
+\subsubsection{Unnormalized Form (UNF)}
+\label{sec:orge0b5101}
+Un-normalised Data:
+
+\begin{center}
+\begin{tabular}{rlllr}
+PartNo & Description & VendorName & Address & UnitCost\\[0pt]
+\hline
+1234 & Logic Chip & Fast Chips & Cupertino & 10.00\\[0pt]
+1234 & Logic Chip & Smart Chips & Phoenix & 8.00\\[0pt]
+5678 & Memory Chip & Fast Chips & Cupertino & 3.00\\[0pt]
+5678 & Memory Chip & Quality Chips & Austin & 2.00\\[0pt]
+5678 & Memory Chip & Smart Chips & Phoenix & 5.00\\[0pt]
+\end{tabular}
+\end{center}
+
+
+Completed Table: Table is already complete, so left unaltered.
+
+\subsubsection{First Normal Form (1NF)}
+\label{sec:org59f506f}
+
+Table already in 1NF
+
+\subsubsection{Second Normal Form (2NF)}
+\label{sec:org00ff769}
+
+Part Table:
+
+\begin{center}
+\begin{tabular}{rl}
+PartNo & Description\\[0pt]
+\hline
+1234 & Logic Chip\\[0pt]
+5678 & Memory Chip\\[0pt]
+\end{tabular}
+\end{center}
+
+Vendor Table:
+
+\begin{center}
+\begin{tabular}{ll}
+VendorName & Address\\[0pt]
+\hline
+Fast Chips & Cupertino\\[0pt]
+Smart Chips & Phoenix\\[0pt]
+Quality Chips & Austin\\[0pt]
+\end{tabular}
+\end{center}
+
+Vendor Part Table:
+
+\begin{center}
+\begin{tabular}{rlr}
+PartNo & VendorName & Cost\\[0pt]
+\hline
+1234 & Fast Chips & 10.00\\[0pt]
+1234 & Smart Chips & 8.00\\[0pt]
+5678 & Fast Chips & 3.00\\[0pt]
+5678 & Quality Chips & 2.00\\[0pt]
+5678 & Smart Chips & 5.00\\[0pt]
+\end{tabular}
+\end{center}
+
+
+\subsubsection{Third Normal Form (3NF)}
+\label{sec:orgc82f1d6}
+
+2NF -> 3NF
+
+\begin{itemize}
+\item Must be in 2NF
+\item Transitive dependencies removed
+\item In order to transform data from 2NF to 3NF, we look at the non-key elements within the tables to ensure that no attributes are dependent on other non-key attributes
+\end{itemize}
+
+Split Vendor into a separate Address table, Address is non-key element.
+
+Part Table:
+
+\begin{center}
+\begin{tabular}{rl}
+PartNo & Description\\[0pt]
+\hline
+1234 & Logic Chip\\[0pt]
+5678 & Memory Chip\\[0pt]
+\end{tabular}
+\end{center}
+
+Vendor Table:
+
+\begin{center}
+\begin{tabular}{l}
+VendorName\\[0pt]
+\hline
+Fast Chips\\[0pt]
+Smart Chips\\[0pt]
+Quality Chips\\[0pt]
+\end{tabular}
+\end{center}
+
+Address Table:
+
+\begin{center}
+\begin{tabular}{ll}
+VendorName & Address\\[0pt]
+\hline
+Fast Chips & Cupertino\\[0pt]
+Smart Chips & Phoenix\\[0pt]
+Quality Chips & Austin\\[0pt]
+\end{tabular}
+\end{center}
+
+Vendor Part Table:
+
+\begin{center}
+\begin{tabular}{rlr}
+PartNo & VendorName & Cost\\[0pt]
+\hline
+1234 & Fast Chips & 10.00\\[0pt]
+1234 & Smart Chips & 8.00\\[0pt]
+5678 & Fast Chips & 3.00\\[0pt]
+5678 & Quality Chips & 2.00\\[0pt]
+5678 & Smart Chips & 5.00\\[0pt]
+\end{tabular}
+\end{center}
+\end{document}

@@ -1,0 +1,115 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #9a8dbc;
+  margin-left: auto;
+  margin-right: auto;
+  width: 80%;
+}
+
+div {
+  display: flex;
+}
+
+footer {
+  background-color: #420267;
+  color: white;
+  font-weight: bold;
+  padding: 0.5em;
+  text-align: center;
+}
+
+header img {
+  width: 100%;
+}
+
+#issue-title {
+  font-style: italic;
+}
+
+main {
+  background-color: #ffffff;
+  float: left;
+  font-weight: bold;
+  padding-top: 2em;
+  width: 75%;
+  height: auto;
+}
+
+.side-nav {
+  background-color: #ffffff;
+  float: left;
+  width: 25%;
+}
+
+.side-nav a {
+  display: block;
+}
+
+.side-nav ul {
+  padding-left: 1em;
+  padding-right: 1em;
+  padding-top: 1em;
+  padding-bottom: 1em;
+}
+
+.side-nav li {
+  border: 0.1em solid #afafaf;
+  font-weight: bold;
+  list-style-type: none;
+  margin: 0.1em;
+  padding: 0.5em;
+  padding-right: 1em;
+  width: 100%;
+}
+
+.side-nav li:hover a {
+  background-color: #420267;
+  color: #ffffff;
+}
+
+.side-nav li:visited,
+.side-nav a:visited {
+  color: #420267;
+}
+
+.side-nav li:hover,
+.side-nav a:hover {
+  background-color: #420267;
+  color: #ffffff;
+}
+
+.top-nav {
+  background-color: #420267;
+}
+
+.top-nav ul {
+  list-style-type: none;
+  padding-left: 1em;
+  padding-right: 0.5em;
+  padding-top: 0.5em;
+  padding-bottom: 0.5em;
+}
+
+.top-nav li {
+  color: white;
+  display: inline;
+  font-weight: bold;
+  padding-right: 1em;
+}
+
+.top-nav a:visited {
+  color: #fdff89;
+}
+
+.top-nav a:link {
+  color: #ffffff;
+}
+
+.top-nav a:hover {
+  color: #c0c2d6;
+}

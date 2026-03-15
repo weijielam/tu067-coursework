@@ -1,0 +1,136 @@
+* SDEV H1001 Software Development
+TU Dublin Computing Course Notes
+
+Taught by Shona Nunez
+Course Assessment consists of assessments and quizzes (no exams)
+Programming Language used is Python
+* Schedule
+Class 	Date 	Topic 	Labs 	Quiz 	CA
+1 	23 Sept 	Introduction Problem Solving and Printing 	1
+2 	7 Oct 	Types, Variables, Operators, Strings, and Input 	2,3
+3 	21 Oct 	Conditional Statements 	4,5 	Q1
+4 	4 Nov 	Iterations 	6,7 		CA1
+5 	18 Nov 	Iterations part 2 (Lec. 9) 	8
+6 	2 Dec 	Lists 	9,10 	Q2
+		(Due Date 16 Dec @ 23:59) 			CA2
+
+* Resources
+- Think Python, How to think like a computer scientist, O'Reilly 2nd Edition
+- https://www.jetbrains.com/pycharm/download/
+
+* Pseudocode
+Pseudocode uses structured English to define how an algorithm works. We can break down algorithms into the following.
+- Inputs
+- Outputs
+- Steps
+
+** Example: Calculating the area of a room
+- Inputs: roomWidth, roomLength
+- Outputs: roomArea
+- Steps: roomWidth * roomLength
+
+* Programming Languages
+1. 1GL Machine Level Code - binary (i.e. 0s and 1s)
+2. Assembly Lanuages
+3. High Level Programming Lanuages
+4. Pre-written libraries - closer to human language
+5. Artificial Intelligence 5th GL
+
+Programming languages have the following
+- Syntax
+- I/O
+- Unambiguous language
+
+** Python
+Used in Data Analytics and Machine Learning & AI
+Multi-paradigm programming language
+[ Insert screenshot of how python works ]
+
+** Installing Python
+
+** Python CLI
+
+```python
+print("Hello World!")
+```
+
+Output will show `Hello World`
+
+In python, the convention is to use double quotes for quotations. This will depend on the language
+** Print
+```python
+print("Answer: " + str(5))
+print("Answer: ", 5)
+print("Answer: {0}".format(5))
+```
+** Comments
+** Drawing shapes with print
+```python
+def drawSquare(length):
+  for i in range(0, length):
+	  line = line + "*"
+	  spacing = spacing + "\t"
+  print(line)
+  for j in range(0, length):
+	  print("**" + spacing + "**")
+  print(line)
+```
+* LAB 01 Pseudocode
+** 1. Average of three numbers
+Input three whole numbers and output the average of the three numbers
+
+INPUTS:
+- number_1 : Integer (Positive)
+- number_2 : Integer (Positive)
+- number_3 : Integer (Positive)
+
+OUTPUTS:
+- average : Integer (Positive)
+
+ALGORITHM
+```
+Begin
+# Presuming inputs are positive integers
+def average_of_three_whole_numbers(number_1, number_2, number_3):
+	sum = number_1 + number_2 + number_3
+	average = sum / 3
+	print(average)
+End
+```
+** 2. Required calories for certain weight
+Write the pseudo-code that inputs a person’s weight (in pounds) and displays(outputs) the
+number of calories that person needs in one day. A person needs 19 calories per pound of
+body weight
+
+(Presuming that we are not using decimal values in this example)
+INPUTS
+- weight : Integer (Positive)
+
+OUTPUTS
+- calories : Integer (Positive)
+
+ALGORITHM
+```
+Begin
+# Presuming inputs are positive
+def required_calories_by_weight(weight):
+	CALORIES_PER_POUND = 19
+  required_calories = weight * CALORIES_PER_POUND
+  print(required_calories)
+```
+** 3. Age by planets
+When you say that you are 18 years old, you are really saying that the Earth has circled the
+Sun 18 times. Since other planets take fewer or more days than Earth to travel around the
+Sun, your age would be different on other planets. You can compute how old you are on
+other planets by the formula
+
+y = (x * 365) / d (“ *” denotes multiplication, “/” division)
+
+where x is the age on Earth , y is the age on planet Y and d is the number of Earth days the
+planet Y takes to travel around the Sun
+
+INPUTS
+- x (age on Earth) : Float (Positive)
+- d (number of earth days planet Y takes to travel around the Sun : Float (Positive)
+  
+** 4. 

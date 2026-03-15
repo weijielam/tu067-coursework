@@ -1,0 +1,142 @@
+drop table booking;
+drop table ticket;
+drop table passengers;
+drop table trainroute;
+drop table route;
+drop table train;
+
+create table train(
+train_ID varchar2(255),
+train_type varchar2(255),
+capacity number,
+Primary Key(train_id)
+);
+
+create table route(
+route_ID varchar2(255),
+route_name varchar2(255),
+num_stops number,
+route_journey_time number,
+Primary Key(route_id)
+);
+
+create table trainroute(
+train_ID varchar2(255),
+route_ID varchar2(255),
+Primary Key(train_id, route_ID),
+Foreign Key(train_ID) references train on delete set null,
+Foreign Key(route_ID) references route on delete set null
+);
+
+create table passengers(
+passenger_ID varchar2(255),
+Pass_name varchar2(255),
+DOB Date,
+Primary Key(Passenger_id)
+);
+
+create table ticket(
+ticket_ID varchar2(255),
+ticket_type varchar2(255),
+ticket_cost number,
+route_ID varchar2(255),
+Primary Key(ticket_id),
+Foreign Key(route_ID) references route on delete set null
+);
+
+create table Booking(
+passenger_ID varchar2(255),
+ticket_ID varchar2(255),
+Primary Key(passenger_ID,ticket_id),
+Foreign Key(passenger_ID) references passengers on delete set null,
+Foreign Key(ticket_ID) references ticket on delete set null
+);
+
+
+insert into train values('T111','Steam',220);
+insert into train values('T112','High speed',190);
+insert into train values('T113','Steam',100);
+insert into train values('T114','Electric',150);
+insert into train values('T115','High Speed',160);
+insert into train values('T116','Electric',120);
+
+
+insert into route values('R1','Dublin-Cork',5,200);
+insert into route values('R2','Dublin-Galway',2,120);
+insert into route values('R3','Dublin-Belfast',3,145);
+insert into route values('R4','Cork-Limerick',1,95);
+insert into route values('R5','Limerick-Dublin',2,130);
+insert into route values('R6','Mayo-Cork',4,160);
+insert into route values('R7','Dublin-Mayo',7,240);
+
+insert into trainroute values('T111','R1');
+insert into trainroute values('T113','R2');
+insert into trainroute values('T115','R3');
+insert into trainroute values('T112','R4');
+insert into trainroute values('T111','R5');
+insert into trainroute values('T114','R6');
+insert into trainroute values('T113','R7');
+insert into trainroute values('T116','R1');
+insert into trainroute values('T112','R7');
+insert into trainroute values('T115','R4');
+
+insert into passengers values('P22','Jane Dunne', '23-Apr-1988');
+insert into passengers values('P23','Amy Macken', '23-May-1990');
+insert into passengers values('P24','James Doyle', '03-Jan-1978');
+insert into passengers values('P25','Leah Ryan', '20-Dec-1948');
+insert into passengers values('P26','Jessica Kelly', '12-Nov-1982');
+insert into passengers values('P27','Donal Cummins', '20-Apr-1984');
+insert into passengers values('P28','Bernard Evans', '15-Oct-1989');
+insert into passengers values('P29','John Kelehan', '30-Jun-1995');
+insert into passengers values('P30','Rebecca Kelly', '5-Feb-1998');
+insert into passengers values('P31','Sean Simons', '10-Aug-1992');
+insert into passengers values('P32','Seamus Dunne', '17-Sep-1996');
+insert into passengers values('P33','Kate Lydon', '19-Mar-1972');
+insert into passengers values('P34','Emma Egan', '8-Apr-1955');
+insert into passengers values('P35','Ruth Canning', '28-Nov-1964');
+insert into passengers values('P36','Ray Rodgers', '31-Jan-1988');
+insert into passengers values('P37','Sophie Byrne', '26-Jul-1968');
+
+insert into ticket values('TK123','Adult',12.00,'R1');
+insert into ticket values('TK124','Child',6.00,'R3');
+insert into ticket values('TK125','OAP',8.00,'R5');
+insert into ticket values('TK126','Pass',0.00,'R6');
+insert into ticket values('TK127','Adult',12.00,'R2');
+insert into ticket values('TK128','OAP',8.00,'R4');
+insert into ticket values('TK129','Child',6.00,'R3');
+insert into ticket values('TK130','Adult',12.00,'R4');
+insert into ticket values('TK131','Child',12.00,'R6');
+insert into ticket values('TK132','Pass',0.00,'R3');
+insert into ticket values('TK133','Child',6.00,'R4');
+insert into ticket values('TK134','OAP',8.00,'R5');
+insert into ticket values('TK135','Adult',12.00,'R5');
+insert into ticket values('TK136','Adult',12.00,'R5');
+insert into ticket values('TK137','Child',6.00,'R6');
+insert into ticket values('TK138','Adult',12.00,'R1');
+insert into ticket values('TK139','OAP',8.00,'R2');
+insert into ticket values('TK140','Adult',12.00,'R3');
+insert into ticket values('TK141','Child',6.00,'R6');
+insert into ticket values('TK142','Pass',0.00,'R1');
+
+
+
+insert into booking values('P22','TK123');
+insert into booking values('P23','TK124');
+insert into booking values('P25','TK125');
+insert into booking values('P27','TK126');
+insert into booking values('P28','TK127');
+insert into booking values('P32','TK128');
+insert into booking values('P33','TK129');
+insert into booking values('P35','TK130');
+insert into booking values('P37','TK131');
+insert into booking values('P24','TK132');
+insert into booking values('P26','TK133');
+insert into booking values('P28','TK134');
+insert into booking values('P30','TK135');
+insert into booking values('P31','TK136');
+insert into booking values('P33','TK137');
+insert into booking values('P35','TK138');
+insert into booking values('P37','TK139');
+insert into booking values('P22','TK140');
+insert into booking values('P23','TK141');
+insert into booking values('P24','TK142');

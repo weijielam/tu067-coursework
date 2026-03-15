@@ -1,0 +1,251 @@
+#+LaTeX_CLASS: article
+#+LaTeX_CLASS_OPTIONS: [a4]
+#+OPTIONS: toc:nil
+#+LATEX_HEADER: \usepackage{upquote}
+
+* SQL Lab Sheet 1
+
+** Task 1: Introduction to SQL
+1. What does SQL stand for?
+
+   SQL stands for Structured Query Language.
+
+2. What is another term used to describe a table?
+
+   Another term used to describe a table is an entity.
+
+3. Which table contains the store address?
+
+   ~stores~
+
+4. Which Table contains the publishers identification number?
+
+   ~publishers~
+
+5. Which column heading is used to record the date a book was published
+
+   ~titles.pubdate~
+
+6. Which table and Column has the data about existing contracts?
+
+   ~roysched~ (contains information on the royalty percentage)
+   (titles also has the ~contract~ column which is a boolean that indicates whether the title has a contract or not. I was a bit unclear on the question)
+
+7. Which table is used to store information regarding the cost of a book
+
+   ~titles~
+
+** Task 2: Structured Language Query
+1. Get all the data in the sales table.
+
+   #+begin_src sql
+     SELECT * FROM sales;
+   #+end_src
+
+2. Get the names of all the books that cost less than $50
+
+   #+begin_src sql
+     SELECT title FROM TITLES WHERE price < 50;
+   #+end_src
+
+3. Get the names of all the authors who live in California
+
+   #+begin_src sql
+      SELECT au_lname, au_fname FROM authors WHERE state = 'CA';
+   #+end_src
+
+4. Get the names of all the authors who live in the USA
+
+   #+begin_src sql
+     SELECT au_lname, au_fname FROM authors WHERE country = 'USA';
+   #+end_src
+
+5. Get names all the stores that are in Washington.
+
+   #+begin_src sql
+     SELECT stor_name FROM stores WHERE state = 'WA';
+   #+End_src
+
+6. Find the names of all the stores which are not located in California (CA).
+
+   #+begin_src sql
+     SELECT stor_name FROM stores WHERE state NOT IN ('CA');
+   #+end_src
+
+7. Find the address of the store whose name is “News and Brews”.
+
+   #+begin_src sql
+     SELECT stor_address FROM stores WHERE stor_name = 'News and Brews';
+   #+end_src
+
+8. Find the store id and the store name of the stores that have an identification number between 7067 and 8000.
+
+   #+begin_src sql
+     SELECT stor_id, stor_name FROM stores WHERE stor_id >= 7067 AND store_id <= 8000;
+   #+end_src
+
+9. Find all the stores whose names begin with B.
+
+   #+begin_src sql
+       SELECT * FROM stores WHERE stor_name LIKE 'B%';
+   #+end_src
+
+10. What is the equivalent English statement for this SQL statement?
+    #+begin_src sql
+        select count(*) from STORES where state <> 'WA';
+    #+end_src
+
+    How many stores are not located in Washington?
+
+11. Which details of stores are located in Washington State?
+
+    #+begin_src sql
+        SELECT * FROM stores WHERE state = 'WA';
+    #+end_src
+
+12. Display all information from the titles table.
+
+    (I was unclear whether this question meant to display all table rows or simply to describe the table column names and datatypes)
+   #+begin_src sql
+     -- describe table info
+     DESCRIBE titles;
+     -- selects all table rows
+     SELECT * FROM titles;
+   #+end_src
+
+13. List the types of books available.
+
+    #+begin_src sql
+        SELECT DISTINCT(category) FROM titles;
+    #+end_src
+
+14. List all the titles there are and on what date they were published.
+
+    #+begin_src sql
+        SELECT title, pubdate FROM titles;
+    #+end_src
+
+15. List the name and the price of all books that cost over $10.
+
+    #+begin_src sql
+        SELECT title, price FROM titles WHERE price > 10;
+    #+end_src
+
+16. List the names of all the business type of books.
+
+    #+begin_src sql
+        SELECT title FROM titles WHERE category = 'Business';
+    #+end_src
+
+17. Find the names of all the books that deal with cooking (i.e. ~mod_cook~ and ~trad_cook~).
+
+    #+begin_src sql
+        SELECT title FROM titles WHERE category IN ('mod_cook', 'trad_cook');
+    #+end_src
+
+18. Find the names of all the books that have Computer in their titles.
+
+    #+begin_src sql
+        SELECT title FROM titles WHERE title LIKE '%Computer%';
+    #+end_src
+
+19. Find the name of any Psychology book(s) that cost more than $20.
+
+    #+begin_src sql
+        SELECT title FROM titles WHERE category = 'psychology' AND price > 20;
+    #+end_src
+
+20. Display all titles for which there have been no sales
+
+    #+begin_src sql
+        SELECT * FROM titles WHERE total_sales IS NULL;
+    #+end_src
+
+21. Display all titles for which there have been sales
+
+    #+begin_src sql
+        SELECT * FROM titles WHERE total_sales IS NOT NULL and total_sales != 0;
+    #+end_src
+
+22. Display all business and psychology books
+
+    #+begin_src sql
+        SELECT * FROM titles WHERE category IN ('business', 'psychology');
+    #+end_src
+
+23. Display the titles of all psychology books that have more than $1000 in sales
+
+    #+begin_src sql
+      SELECT title
+      FROM titles
+      WHERE category = 'psychology' AND (price * total_sales) > 1000;
+    #+end_src
+
+24. Display the price of the most expensive book
+
+    #+begin_src sql
+      SELECT MAX(price) FROM titles;
+    #+end_src
+
+25. How many titles had no advance paid?
+
+    #+begin_src sql
+        SELECT COUNT(*) FROM titles WHERE advance = 0 OR advance IS NULL;
+    #+end_src
+
+26. What is the average advance for a book?
+
+    #+begin_src sql
+        SELECT AVG(advance) FROM titles;
+    #+end_src
+
+27. What is the combined total sales of all books?
+
+    #+begin_src sql
+        SELECT SUM(total_sales) FROM titles;
+    #+end_src
+
+28. Display the titles with the highest sales of each type
+
+    #+begin_src sql
+      SELECT t.title, t.category, t.total_sales
+      FROM titles t
+      WHERE t.total_sales = (
+        SELECT MAX(total_sales)
+        FROM titles
+        WHERE category = t.category
+        )
+      ORDER BY t.category;
+    #+end_src
+
+29. Which Books are classified in the ~mod_cook~, ~trad_cook~, and ~business~ categories?
+
+    #+begin_src sql
+        SELECT * FROM titles WHERE category IN ('mod_cook', 'trad_cook', 'business');
+    #+end_src
+30. Find the title of those books whose titles start with letters between A and F in descending order.
+
+    #+begin_src sql
+        SELECT title FROM titles WHERE title BETWEEN 'A%' AND 'F%' ORDER BY title DESC;
+    #+end_src
+
+31. List the names of all stores and sort them by name.
+
+    #+begin_src sql
+        SELECT stor_name FROM stores ORDER BY stor_name ASC;
+    #+end_src
+
+32. What type of book is "Fifty Years in Buckingham Palace Kitchens", how much does it cost and when was it published?
+
+    #+begin_src sql
+      SELECT category "Category", price "Cost", pubdate "Published"
+      FROM titles
+      WHERE title = 'Fifty Years in Buckingham Palace Kitchens';
+    #+end_src
+
+33. List all the information for the stores without using *.
+
+    #+begin_src sql
+      SELECT stor_id, stor_name, stor_address, city, state, country, postalcode, payterms
+      FROM stores
+    #+end_src

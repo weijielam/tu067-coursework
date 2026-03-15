@@ -1,0 +1,50 @@
+* Web & UI Design
+Taught by Keith Kelly
+Thursday from 6pm to 10pm
+Approx 2 hours lecture/tutorial
+Approx 2 hours lab
+Windows based environment
+
+Keith.Kelly@TUDublin.ie
+* Module information
+CA is 50%
+- CA1 (10%) - Weekly Labs
+- CA2 (20%) - Elapsed (4 weeks) - HTML and CSS with relevant documentation
+- CA3 (20%) - in lab (90 mins) - JavaScript
+
+  Final Exam (50%) - May 2024 - 2 hour written exam (previous papers available)
+
+* Lecture Topics
+** The Internet and World Wide Web
+** Standards and the World Wide Web
+** User Centred Design Process
+** UI Design Principles
+** Accessibility
+** Designing for Different Platforms
+* Labs
+** Introduction to HTML and CSS
+** Page Layout
+** CSS Style & Formatting
+** Image creation/editing
+** JS and jQuery / Client Side Scripting
+** Responsive Websites
+
+* UX (User Experience)
+Interaction auser has with a service or product
+Example: Online banking, angry birds, amazon
+
+Good UX: Paypal, Mailchimpm
+Bad UX: Apple Magic Mouse
+
+* UI (User Interface)
+Enables users to interact with a system
+
+GUI - Graphical User Interface
+
+HCI (Human Computer Interaction)
+
+** What should a UI do should make it easy for a user to accomplish a task (what they want to do)
+- Consistent (e.g. application menu bar)
+- Provide clues on how it works
+
+

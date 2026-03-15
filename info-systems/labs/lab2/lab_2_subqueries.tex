@@ -1,0 +1,189 @@
+% Created 2025-02-10 Mon 21:59
+% Intended LaTeX compiler: pdflatex
+\documentclass[a4]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage[normalem]{ulem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{capt-of}
+\usepackage{hyperref}
+\usepackage{upquote}
+\usepackage{csquotes}
+\author{Wei Jie Lam}
+\date{\today}
+\title{}
+\hypersetup{
+ pdfauthor={Wei Jie Lam},
+ pdftitle={},
+ pdfkeywords={},
+ pdfsubject={},
+ pdfcreator={Emacs 29.4 (Org mode 9.6.15)}, 
+ pdflang={English}}
+\begin{document}
+
+\section{Lab sheet 3 - subqueries}
+\label{sec:orgdc3d6ac}
+\begin{enumerate}
+\item Write a statement with a subquery to find the names of authors who live in the city where Algodata Infosystems is located.
+\begin{verbatim}
+SELECT a.au_fname, a.au_lname, a.city
+FROM authors a
+WHERE a.city = (
+    SELECT p.city
+    FROM publishers p
+    WHERE p.pub_name = 'Algodata Infosystems'
+);
+\end{verbatim}
+\item Find the names of books that are priced higher than the current minimum price.
+\begin{verbatim}
+SELECT t.title
+FROM titles t
+WHERE t.price IS NOT NULL
+AND t.price > (SELECT MIN(price) FROM titles);
+\end{verbatim}
+\item Finds the books that are priced higher than the lowest priced book in the \texttt{trad\_cook} category:
+\begin{verbatim}
+SELECT t.title, t.price
+FROM titles t
+WHERE t.price IS NOT NULL
+AND t.price > (
+    SELECT MIN(price)
+    FROM titles
+    WHERE category = 'trad_cook'
+);
+\end{verbatim}
+\item Which books command an advance greater than the largest advance paid by New Age Books?``
+\begin{verbatim}
+SELECT t.title, t.advance
+FROM titles t
+WHERE t.advance IS NOT NULL
+AND t.advance > (
+    SELECT max(advance)
+    FROM titles
+    WHERE pub_id IN
+    (SELECT pub_id
+        FROM publishers
+        WHERE pub_name = 'New Age Books')
+);
+\end{verbatim}
+\item Find the books that are priced higher than the highest-priced book in the \texttt{mod\_cook} category:
+\begin{verbatim}
+SELECT t.title, t.price
+FROM titles t
+WHERE t.price IS NOT NULL
+AND t.price > (
+    SELECT max(price)
+    FROM titles
+    WHERE category = 'mod_cook'
+);
+\end{verbatim}
+\item Find the names of all second authors who live in California and receive less than 30 percent of the royalties on a book.
+\begin{verbatim}
+SELECT a.au_lname, a.au_fname
+FROM authors a
+WHERE state = 'CA'
+AND a.au_id IN (
+    SELECT ta.au_id
+    FROM titleauthor ta
+    WHERE au_ord = 2
+    AND royaltyper < 30
+);
+
+\end{verbatim}
+\item Using a join, list the publishers who publish psychology books.
+\begin{verbatim}
+SELECT p.*
+FROM publishers p
+JOIN titles t
+ON p.pub_id = t.pub_id
+WHERE t.category = 'psychology';
+\end{verbatim}
+\item Rewrite the answer to Q7 above using a subquery. Note any differences in the resultset returned.
+\begin{verbatim}
+SELECT p.*
+FROM publishers p
+WHERE p.pub_id IN (
+    SELECT t.pub_id
+    FROM titles t
+    WHERE t.category = 'psychology'
+);
+\end{verbatim}
+
+The JOIN query may return identical rows as there are multiple titles that share the same publisher ID.
+
+\item List all first authors who have sold more than 1000 books. - todo
+\begin{verbatim}
+SELECT ta.*
+FROM titleauthor ta
+JOIN titles t ON ta.title_id = t.title_id
+WHERE ta.au_ord = 1
+AND t.total_sales > 1000;
+\end{verbatim}
+
+\item Try and rewrite the answer to Q9 above using a subquery.
+\begin{verbatim}
+SELECT *
+FROM titleauthor
+WHERE au_ord = 1
+AND title_id IN (
+    SELECT title_id
+    FROM titles
+    WHERE total_sales > 1000
+);
+\end{verbatim}
+
+\item List the authors whose books are selling for \$12.00.
+\begin{verbatim}
+SELECT a.* FROM authors a
+JOIN titleauthor ta ON a.au_id = ta.au_id
+JOIN titles t ON ta.title_id = t.title_id
+WHERE t.price = 12.00;
+\end{verbatim}
+\item Try and rewrite the answer to Q11 above using a subquery.
+\begin{verbatim}
+SELECT *
+FROM authors
+WHERE au_id IN (
+    SELECT au_id
+    FROM titleauthor
+    WHERE title_id IN (
+        SELECT title_id
+        FROM titles
+        WHERE price = 12.00
+        )
+    );
+\end{verbatim}
+
+\item List the titles that have a quantity ordered which is greater than the maximum ordered by Bookbeat.
+\begin{verbatim}
+SELECT *
+FROM titles
+WHERE title_id
+IN (SELECT title_id
+    FROM salesdetail WHERE qty >
+        (SELECT MAX(salesdetail.qty)
+        FROM salesdetail
+        WHERE stor_id IN (
+            SELECT stor_id
+            FROM stores
+            WHERE stor_name = 'Bookbeat'
+        )
+));
+\end{verbatim}
+
+\item Find the types of books that are published by more than one publisher.
+\end{enumerate}
+\begin{verbatim}
+SELECT DISTINCT t1.category
+FROM titles t1
+WHERE t1.category in
+   (SELECT t2.category
+    FROM titles t2
+    WHERE t1.pub_id != t2.pub_id)
+\end{verbatim}
+\end{document}

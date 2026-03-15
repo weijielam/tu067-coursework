@@ -1,0 +1,42 @@
+body {
+  background-color: #EF402C;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+h1 {
+  color: #000000;
+  background-color: #FFD0C8;
+}
+
+h2 {
+  color: #2CEF5D;
+  font-style: italic;
+  background-color: #FFD0C8;
+}
+
+
+a:hover {
+  color: #2CEF5D;
+}
+
+a:visited {
+  color: #1FA741 ;
+}
+
+img {
+  width: 300px;
+}
+
+ul {
+  border: 1em solid;
+  border-color: #DBEF2C;
+}
+
+ol {
+  border: 1em solid;
+  border-color: #2CEFA2
+}
+
+article {
+  background-color: #A72C1F;
+}

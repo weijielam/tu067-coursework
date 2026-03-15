@@ -1,0 +1,24 @@
+* CA2
+
+* Marking Scheme
+- User Requirement Document: 15%
+- Design Documents: 15%
+- Website: 70%
+
+
+* User Requirements Document
+
+* Design Document
+
+* The Website
+
+** Site structure
+
+** Directory structure
+
+** 5 HTML pages (MVP)
+
+** Navigation
+
+** Appropriate Elements for Content
+

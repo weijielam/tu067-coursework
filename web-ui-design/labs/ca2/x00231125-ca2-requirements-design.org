@@ -1,0 +1,207 @@
+#+TITLE: X00231125 CA2 - User Requirements/Design Document
+#+SUBTITLE: Concert Venue Website - WEBDH1002 CA2 Submission
+#+AUTHOR: Wei Lam
+#+DATE: March 11, 2025
+#+EMAIL: x00231125@myTUDublin.ie
+#+OPTIONS: title:t
+#+OPTIONS: toc:t
+
+* Introduction
+
+** Purpose
+The following document outlines the User Requirements and Design for a concert venue website.
+
+The site functionality focuses on two main core groups of users: Staff and Concert-goers
+
+Staff members are responsible for Event Planning and Management. Once an Event is planned, information about the Event needs to be publicly available to Concert-goers in order for tickets to be sold. Staff members need to be able to alter existing events scheduled (i.e. Event is cancelled, setlist times provided, etc.)
+
+Concert-goers are able to preview upcoming events and buy tickets. They must be able to find information about upcoming events (date, ticket availability, age restrictions, etc.). As the demographic of Concert-goers is varied (underaged shows compared with 18+ shows), the design must be accessible for users of various ages/abilities.
+
+** Intended Audience
+This document is intended for the stakeholders of the Concert Venue (i.e. venue owners and staff) and for the grader of the assignment for Module WEBH1002.
+
+* User Requirements Document
+
+** Target Audience
+Identified below are a list of users and key stakeholders for the Concert Venue Website.
+
+- Venue Owner
+- Staff
+- Concert-goer
+- Performer
+- Booking Agent
+
+*** Venue Owner
+The Venue Owner is the major stakeholder of the Concert Venue Website. The Venue Owner can be considered a Staff member, as such, the document presumes that Venue Owners should be able to accomplish the same tasks. The delegation of tasks to Staff is up to discretion of the Venue Owner
+
+*** Staff
+Staff members are a key stakeholder for the Concert Venue Website. Staff are responsible for many aspects of an event, including but not limited to Event Planning and Management, setting up venue equipment, selling tickets and more.
+
+Granularity of specific staff member roles is considered to be out of the scope for this requirements document. Delegation of tasks will be up to the discretion of the Venue Owner.
+
+Staff members will need to be able to effectively deal with the needs of Concertgoers, Booking Agents and Perfomers. Appropriate contact details need to be accessible to the appropriate stakeholders.
+
+*** Concert-goer
+A Concert-goer is a person who attends Events as an audience member.
+
+A Concert-goer needs to be able to find Events, Event information, Venue information and Contact Information.
+
+A Concert-goer needs to be able to purchase Event tickets.
+
+The age demographic of Concert-goers can vary vastly per Event. As such, users of all ages will need to be accounted for who may have differing abilities and prior experiences with using technology, affordances need to be made.
+
+For underaged concertgoers, design considerations need to be made for their guardians who are required to supervise them.
+
+If a concertgoer has further queries regarding the Venue or Event, contact information should be readily available
+
+
+*** Booking Agent
+The booking agent arranges a date to book Events with staff.
+
+They will need to be able to find relevant contact information on the website, as well as technical information about the venue setup.
+
+The booking agent may require information on the technical details of the venue setup, such as equipment and stage measurements in order to ensure that the venue is a suitable location for the performer(s).
+
+*** Perfomer
+An event will consist of a Performer or multiple Performers. Some events may have opening acts in which case this should need to be noted in the event information itself.
+
+** Competition
+Purchasing is usually handled by a separate operator (i.e. Ticketmaster)
+*** The Academy
+*** Analyse the ugly websites
+
+** Research
+** Methodology
+*** Prototyping
+Pen and paper
+
+*** Iterative design
+*** Measuring amount of clicks to achieve certain tasks
+
+** Results
+** User Requirements
+*** Venue Owner/Staff
+
+| Requirement | Description                                                      | Comment                                                                                                                                     |
+|-------------+------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------|
+|           1 | List an Event                                                    | Event information to be provided and agreed upon by Booking Agent/Performers 
+|           2 | Edit existing Event information                                  |                                                                                                                                             |
+|           3 | Remove/Delist an Event                                           |                                                                                                                                             |
+|           4 | Update contact information for concertgoers                      | Email Address, Phone Number                                                                                                                 |
+|           5 | Update contact information for Perforners/Booking Agents         | Email Address (Phone Number to be omitted from public display)                                                                              |
+|           6 | Provide information regarding venue to Concert-goers             |                                                                                                                                             |
+|             | Provide information regarding venue to Performers/Booking Agents |                                                                                                                                             |
+|             |                                                                  |                                                                                                                                             |
+
+*** Performer/Booking Agent
+
+**** Functional requirements
+| Requirement | Description                           | Comment |
+|-------------+---------------------------------------+---------|
+|           1 | Get contact details for booking shows |         |
+|             |                                       |         |
+
+
+*** Concertgoer
+
+| Requirement | Description            | Comment                                                             |
+|-------------+------------------------+---------------------------------------------------------------------|
+|           1 | View Upcoming Events   | Event information includes the following:                           |
+|           2 | View Event Information | Performer, Date, Stage Times, Age Limit, Price, Ticket Availability |
+|           3 | View Venue Information |                                                                     |
+|           3 | Buy Event Ticket       |                                                                     |
+|             | Search Upcoming Events |                                                                     |
+|             |                        |                                                                     |
+
+
+
+
+** Goals of the Application
+The application should provide
+
+*** Event
+Required Fields:
+ - Performer(s): Can include opening act
+ - Event Name
+ - Start Date/Time
+ - End Date/Time
+ - Ticket
+   - Purchase Link
+   - Price
+   - Availability: Available, Low Availability, Sold Out
+ - Description
+ - Age Requirement: Underaged/+18
+
+Optional Fields:
+- Stage Times
+- Social Media Links
+- Playlists
+
+*** Venue
+- Address
+- Contact information
+  - Concert-goer queries
+    - Phone Number
+    - Email
+  - Booking Agent queries
+- FAQ
+- Technical Specification
+
+* TODO Design Specification Document
+
+
+** TODO Font Specification
+
+*** TODO Event
+**** Font family
+
+**** Font Size
+
+**** Font Weight
+
+**** Style (Bold, Italics)
+
+**** Font Colour specified for all text on all screens
+
+*** Event Information
+Hierarchy of information importance
+- Artist
+- Date ti
+- Ticket
+  - Purchase Link
+  - Price
+  - Availability
+
+** TODO Background colour (white is a colour) or image specified for all pages
+
+** TODO General description and placement of graphics/images
+
+** TODO Selection of elements, such as headings, paragraph text, forms etc.
+
+** Navigation for your site
+
+*** TODO Home Page
+
+**** Main Event
+
+*** TODO About us
+
+*** TODO Venue Information
+
+*** Contact
+- Phone Number
+- Email
+- Address
+
+
+* TODO References
+
+* TODO Footnotes
+
+The focus of the website was on concertgoers, as such, I have omitted implementing the backend functionality for the Venue Owner/Staff features.
+
+A working search feature was not implemented as I deemed it to be unneccesary for the Minimal Viable Product. I have prototyped the search results page 
+
+However, note that a Search feature significantly helps users find information faster.
+ 
+Implementing the functionality for staff members/venue owners to add and edit events was not necessary for the MVP (Minimal Viable Product)

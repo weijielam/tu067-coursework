@@ -1,0 +1,64 @@
+* Spec
+You have been hired as a junior developer at TU Dublin. Your task is to write a Python program
+that meets the following requirements:
+You will need to accept and store the following information about an employee:
+- Employee Name
+- Employee ID
+- Employee Position
+- Employee Salary
+- Hours Worked Per Week
+
+The company has allowed employees to work overtime and this will of course increase their
+salary. The following table indicates how the employees salary is effected (see PDF)
+
+
+while loop that accepts input
+
+* Employee
+
+#+begin_src python
+  class Employee {
+    def __init__(self, name, age):
+          self.name = name
+          self.age = age
+          self.position = position
+          self.salary = salary
+          self.hours_worked_per_week = hours_worked_per_week
+  }
+#+end_src
+
+total salary derived from salary
+
+* Salary
+percentage
+def total_salary():
+total_salary (salary * percentage)
+
+* Structure
+employee.py
+salary.py
+input.py
+
+* main.py
+main program to have dict of employees?
+
+
+
+
+
+
+Flow
+While(true)
+prompt user for input:
+ case "a":
+  add new employee, prompt user to enter employee details
+  prompt for name, age, position, etc.
+  confirm if employee should be added, if not then go back to menue
+  check if employee has unique id, valid salary and hours per week
+  if confirmed then store employee
+ case "l":
+  list all employees stored and the salaries in a tabled format
+ case "q":
+  quit
+ case other:
+   invalid input, please input a valid option

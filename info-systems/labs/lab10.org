@@ -1,0 +1,95 @@
+#+LaTeX_CLASS: article
+#+LaTeX_CLASS_OPTIONS: [a4]
+#+OPTIONS: toc:nil
+#+LATEX_HEADER: \usepackage{upquote}
+
+* Question 1
+Using the sample given below, represent the data in each of the following forms three forms, describing each stage of the process
+
+- First Normal Form
+- Second Normal Form
+- Third Normal Form
+
+** Task 1
+*** Unnormalized Form (UNF)
+Un-normalised Data:
+
+| Ord# | Date   | Cust# | Name   | Address  | Prod# | Desc  |  Price | Qty |
+|------+--------+-------+--------+----------+-------+-------+--------+-----|
+| 3456 | 3/3/00 |    66 | Murphy | Tallaght | A47   | Table |  75.00 |   3 |
+|      |        |       |        |          | F22   | Chair |  37.00 |   6 |
+|      |        |       |        |          | G32   | Rug   |  45.00 |   1 |
+| 3662 | 4/5/00 |    77 | Hogan  | Bray     | R81   | Bed   | 157.00 |   2 |
+|      |        |       |        |          | G32   | Rug   |  45.00 |   1 |
+| 3999 | 6/7/00 |    45 | Casey  | Dalkey   | B13   | Desk  | 168.00 |   2 |
+
+*** First Normal Form (1NF)
+
+Completed Table:
+
+| Ord# | Date   | Cust# | Name   | Address  | Prod# | Desc  |  Price | Qty |
+|------+--------+-------+--------+----------+-------+-------+--------+-----|
+| 3456 | 3/3/00 |    66 | Murphy | Tallaght | A47   | Table |  75.00 |   3 |
+| 3456 | 3/3/00 |    66 | Murphy | Tallaght | F22   | Chair |  37.00 |   6 |
+| 3456 | 3/3/00 |    66 | Murphy | Tallaght | G32   | Rug   |  45.00 |   1 |
+| 3662 | 4/5/00 |    77 | Hogan  | Bray     | R81   | Bed   | 157.00 |   2 |
+| 3662 | 4/5/00 |    77 | Hogan  | Bray     | G32   | Rug   |  45.00 |   1 |
+| 3999 | 6/7/00 |    45 | Casey  | Dalkey   | B13   | Desk  | 168.00 |   2 |
+
+Un-normalised data -> 1NF
+
+- In order to transform un-normalised data into 1NF, remove repeating groups
+- Repeating groups refers to any multi-valued attributes, such as <FIELDS>
+  which repeat several times for each value of the other attributes such as <FIELDS>
+- Remove the repeating groups from the original table and form them into a new table called
+
+
+*** Second Normal Form (2NF)
+
+
+Order Table:
+
+|  Ord# | Date   | Cust# |
+|------+--------+------|
+| 3456 | 3/3/00 |   66 |
+| 3662 | 4/5/00 |   77 |
+| 3999 | 6/7/00 |   45 |
+
+
+Customer Table:
+
+| Cust# | Name   | Address  |
+|------+--------+----------|
+|   66 | Murphy | Tallaght |
+|   77 | Hogan  | Bray     |
+|   45 | Casey  | Dalkey   |
+
+Product Table:
+
+| Prod# | Desc  |  Price |
+|------+-------+--------|
+| A47  | Table |  75.00 |
+| F22  | Chair |  37.00 |
+| G32  | Rug   |  45.00 |
+| R81  | Bed   | 157.00 |
+| G32  | Rug   |  45.00 |
+| B13  | Desk  | 168.00 |
+
+OrderDetail Table:
+
+|  Ord | Prod | Qty |
+|------+------+-----|
+| 3456 | A47  |   3 |
+| 3456 | F22  |   6 |
+| 3456 | G32  |   1 |
+| 3662 | R81  |   2 |
+| 3662 | G32  |   1 |
+| 3999 | B13  |   2 |
+
+
+*** Third Normal Form (3NF)
+
+2NF -> 3NF
+
+- Must be in 2NF
+- Transitive dependencies removed

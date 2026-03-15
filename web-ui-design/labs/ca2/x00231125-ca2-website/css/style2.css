@@ -1,0 +1,249 @@
+/* General Page CSS Elements */
+* {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #e0e0e0;
+    text-decoration: none;
+}
+
+body {
+    background-color: #141422;
+    margin-left: auto;
+    margin-right: auto;
+    width: 90%;
+    font-size: 1em;
+    /* Standard Font Size */
+}
+
+h1 {
+    font-size: 2em;
+}
+
+h2 {
+    font-size: 1.5em;
+}
+
+main {
+    background-color: #0f3460;
+    padding: 1em;
+}
+
+button {
+    background-color: #00a8cc;
+    color: #1a1a2e;
+}
+
+/* Header/Footer */
+header,
+header h1,
+header h2 {
+    background-color: #01b2da;
+    color: #1a1a2e;
+    padding-left: 2.5%;
+    padding-top: 0.125%;
+    padding-bottom: 0.125%;
+}
+
+footer {
+    padding-top: 1em;
+    font-size: 0.75em;
+}
+
+/* Navigation Elements */
+
+.search-bar {
+    text-align: end;
+}
+
+#search-button,
+#search-term {
+    color: black;
+}
+
+.top-nav {
+    background-color: #0f3460;
+}
+
+.top-nav ul {
+    align-items: center;
+    list-style-type: none;
+    padding: 1em;
+}
+
+.top-nav li {
+    color: #e0e0e0;
+    display: inline;
+    font-weight: bold;
+}
+
+.top-nav a:visited {
+    color: #00a8cc;
+}
+
+.top-nav a:link {
+    color: #e0e0e0;
+}
+
+.top-nav a:hover {
+    color: #7fc8f8;
+}
+
+/* Footer Layout */
+.footer-column {
+    float: left;
+    width: 25%;
+    background-color: #0f3460;
+    padding-left: 1em;
+    box-sizing: border-box;
+}
+
+/* Clear floats */
+.footer-row:after,
+.home-page-row:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* Event / Ticket Cards*/
+.event-card,
+.ticket-card {
+    border: 0.1em solid #00a8cc;
+}
+
+.event-card {
+    padding: 2.5%;
+}
+
+.event-card:after,
+.ticket-card:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.event-image {
+    border: 0.1em solid #00a8cc;
+    width: 100%;
+}
+
+.event-info {
+    float: left;
+    width: 50%;
+}
+
+.event-image-container {
+    float: left;
+    width: 50%;
+}
+
+.event-image-container {
+    padding-top: 1em;
+}
+
+.ticket-button {
+    border: 0.1em solid #00a8cc;
+    float: left;
+    padding-top: 1.25%;
+    padding-bottom: 1.25%;
+    width: 50%;
+    box-sizing: border-box;
+    text-align: center;
+    display: block;
+}
+
+.event .ticket-button {
+    width: 100%;
+}
+
+.ticket-button:hover,
+.ticket-button:hover a {
+    background-color: #e0e0e0;
+    color: #1a1a2e;
+}
+
+.upcoming-event {
+    padding-top: 1em;
+}
+
+/* Home Page */
+
+#home-page-navigation,
+#upcoming-events-list {
+    box-sizing: border-box;
+    padding: 1em 0;
+}
+
+#home-page-navigation h1,
+#home-page-navigation p {
+    text-align: center;
+}
+
+#home-page-navigation .home-page-entry:hover a,
+.home-page-entry:hover p,
+.home-page-entry:hover h1 {
+    background-color: #e0e0e0;
+    color: #1a1a2e;
+}
+
+#home-page-navigation .home-page-entry:hover {
+    background-color: #e0e0e0;
+    color: #1a1a2e;
+}
+
+.home-page-entry {
+    border: 0.1em solid #00a8cc;
+    padding: 1em;
+    float: left;
+    width: 33.3%;
+    background-color: #0f3460;
+    box-sizing: border-box;
+}
+
+/* Contact Form */
+
+#contact-form input[type=text],
+input[type=email],
+select,
+textarea {
+    width: 100%;
+    border: 0.1em solid #ccc;
+    color: black;
+    background-color: #ffffff;
+    margin: 1em 0;
+}
+
+/* Responsive Design */
+
+@media screen and (max-width: 1280px) {
+    .top-nav ul {
+        font-size: 1.5em;
+        padding: 2em;
+    }
+
+    .footer-column {
+        width: 50%;
+    }
+
+    .home-page-entry {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .top-nav ul {
+        font-size: 1.5em;
+        padding: 4em;
+    }
+
+    .footer-column {
+        width: 50%;
+    }
+
+    .home-page-entry {
+        width: 100%;
+    }
+
+    .event-image-container {
+        width: 100%;
+    }
+}

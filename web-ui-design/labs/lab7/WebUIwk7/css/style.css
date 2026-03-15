@@ -1,0 +1,24 @@
+img{width: 50%}
+
+@media screen and (max-width: 1280px){
+     /*css rules for screens 1280px or less*/
+     img{width: 30%}
+
+     h1{color: red;}
+    }
+    @media screen and (max-width: 900px){
+    /*css rules for screens 900px or less*/
+
+    h1{color: blue;
+    }
+
+    p{color: yellow;}
+
+
+    }
+    @media screen and (max-width: 768px){
+    /*css rules for screens 768px or less*/
+    img{float: right;}
+    
+    }
+    

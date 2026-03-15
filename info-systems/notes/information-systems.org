@@ -1,0 +1,79 @@
+#+LATEX_CLASS: article
+#+LATEX_CLASS_OPTIONS: [a4paper]
+#+TITLE
+
+
+* Information Systems
+Database is an organized collection of structured information, or data, typically stored electronically in a computer system
+
+* Recommended Reading
+- Oracle Database 12c: The Complete Reference
+- Oracle PL/SQL Programming by Steven Feuerstein
+- Oracle Database 12c SQL by Jason Price
+
+* RDBMS (Relational Database Management System)
+DB management system that manages data as a collection of tables in which all relationships are represented by common values in related tables
+
+* SQL
+- Structured Query Language -> It's a programming language
+- Allows access and manipulation of databases
+- Queries can be exectued against a database
+- Data can be retrieved from a database
+- Insert, update, delete record operations can be performed
+- New database can be created
+- New tables can be created in a database
+- SQL can create stored procedures and views in a database
+- Permissions can be set on tables, procedures and views
+
+** Purpose of SQL standard
+- Syntax and semantics for data definition and manipulation
+- Data structures and basic operations can be defined
+- A standard allows portability of database definition and application modules
+- Minimal (level 1) and complete (level 2) standard
+- Allows for later growth/enhancements to standard (referential integrity, transaction management, user-defined functions, extended join operations, national character sets) - flesh out this point
+
+
+** Benefits of Standardized Relational Language
+
+** SQL Environment
+
+** DDL, DML, DCL
+
+** SQL Database Definition
+
+** SELECT QUERY
+
+*** WHERE Clause
+
+*** Arithmetic and Text Operators
+
+*** SQL Operators
+
+*** Pattern Matching
+*** Compound Conditions
+*** Star operator
+*** DISTINCT operator
+*** ORDER BY
+*** DESC / ASC
+*** NULL
+*** NOT
+** Aggregate Functions
+*** GROUP BY
+*** HAVING 
+** Table Aliases
+** Column Aliases
+** DESCRIBE
+** Math Operators
+
+* JOINS
+** JOIN
+** INNER
+** LEFT
+** RIGHT
+** OUTER
+** 
+* Identity Set Operators
+* Subqueries
+* INSERT
+* UPDATE
+* DELETE
